@@ -1,138 +1,258 @@
-# 🎥 Bot de Registro de Streamer Oficial
+# 🎥 Streamer System Bot
 
-Bot desenvolvido em **discord.js v14** para realizar registro automático de streamers, enviar para avaliação da staff e configurar cargos + canal privado automaticamente após aprovação.
+Sistema profissional e comercial para gerenciamento de streamers dentro do Discord.
 
----
+Suporte a:
 
-## 🚀 Funcionalidades
-
-- Slash command `/registrar`
-- Modal solicitando:
-  - Nome do streamer
-  - Links das plataformas de live
-  - Tempo de experiência em lives
-- Envio automático para canal de avaliação
-- Botões de **Aprovar** ou **Recusar**
-- Modal para staff selecionar o Tier do streamer
-- Sistema de tiers:
-  - Streamer Ruby
-  - Streamer Platina
-  - Streamer Diamante
-- Ao aprovar:
-  - Cargo é setado automaticamente
-  - Canal privado é criado na categoria do tier
-  - Permissão exclusiva para Staff + Streamer
+- ✅ Multiservidor
+- ✅ Sistema de licença (30 dias, uso único)
+- ✅ Registro de streamer via modal
+- ✅ Sistema de avaliação por staff
+- ✅ Aprovação com seleção de tier
+- ✅ Criação automática de canal privado por tier
+- ✅ Contador automático de minutos em live
+- ✅ Upgrade automático de tier por tempo
+- ✅ Sistema de logs
+- ✅ Proteção contra duplicidade
+- ✅ Embeds personalizáveis por servidor
+- ✅ Dados preservados mesmo após expiração da licença
 
 ---
 
-## 📁 Estrutura do Projeto
-bot-streamer/ │ ├── index.js ├── package.json └── .env
-Copiar código
+# 📦 Instalação
+
+## 1️⃣ Clone ou baixe o projeto
+
+Coloque os arquivos:
+
+- `index.js`
+- `package.json`
+- `.env`
 
 ---
 
-## 📦 Instalação
-
-### 1️⃣ Instalar Node.js
-
-Necessário **Node 18 ou superior**
-
-Verifique com:
-node -v
-Copiar código
-
----
-
-### 2️⃣ Instalar dependências
-
-Dentro da pasta do projeto:
-npm install
-Copiar código
-
----
-
-### 3️⃣ Configurar variáveis
+## 2️⃣ Configure o .env
 
 Crie um arquivo `.env`:
-TOKEN=SEU_TOKEN CLIENT_ID=SEU_CLIENT_ID GUILD_ID=SEU_GUILD_ID
-Copiar código
+
+TOKEN=SEU_TOKEN_DO_BOT_AQUI
 
 ---
 
-## 🔧 IDs Necessários
+## 3️⃣ Instale as dependências
 
-No `index.js` você deve configurar:
+```bash
+npm install
 
-| Variável | O que é |
-|----------|----------|
-| GUILD_ID | ID do servidor |
-| STAFF_ROLE_ID | ID do cargo da staff |
-| AVALIACAO_CHANNEL_ID | Canal onde os registros vão para avaliação |
-| ROLE_RUBY | Cargo Streamer Ruby |
-| ROLE_PLATINA | Cargo Streamer Platina |
-| ROLE_DIAMANTE | Cargo Streamer Diamante |
-| CATEGORY_RUBY | Categoria para canais Ruby |
-| CATEGORY_PLATINA | Categoria para canais Platina |
-| CATEGORY_DIAMANTE | Categoria para canais Diamante |
 
 ---
 
-## 🛠 Como pegar IDs no Discord
+4️⃣ Inicie o bot
 
-1. Vá em **Configurações > Avançado**
-2. Ative **Modo Desenvolvedor**
-3. Clique com botão direito em:
-   - Servidor → Copiar ID
-   - Cargo → Copiar ID
-   - Canal → Copiar ID
-   - Categoria → Copiar ID
-
----
-
-## ▶️ Iniciar o Bot
 npm start
-Copiar código
+
 
 ---
 
-## 🔐 Permissões Necessárias do Bot
+🔐 Sistema de Licença
 
-O bot precisa ter:
+O bot funciona apenas com licença ativa.
 
-- Gerenciar Cargos
-- Gerenciar Canais
-- Ver Canais
-- Enviar Mensagens
-- Gerenciar Permissões
+Criar licença (somente desenvolvedor)
 
-⚠️ O cargo do bot deve estar **acima dos cargos de streamer** na hierarquia.
+/license criar
 
----
+Ativar licença no servidor
 
-## 🧠 Fluxo do Sistema
+/license ativar key:SUA_CHAVE
 
-1. Usuário usa `/registrar`
-2. Preenche modal
-3. Staff recebe embed com botões
-4. Staff aprova
-5. Escolhe tier
-6. Bot:
-   - Adiciona cargo
-   - Cria canal privado na categoria correspondente
+Cada licença dura 30 dias
 
----
+Apenas 1 uso por licença
 
-## 💡 Melhorias Futuras
+Após expirar, o bot bloqueia comandos
 
-- Sistema com banco de dados (MongoDB)
-- Sistema de logs
-- Sistema de renovação automática
-- Transcript automático do canal
-- Dashboard web
-- Sistema de requisitos automáticos
+Configurações e dados NÃO são apagados
+
+Para renovar, gere nova licença
+
+
 
 ---
 
-## 📜 Licença
+⚙️ Configuração do Servidor
 
-ISC
+Use:
+
+/config
+
+Você pode configurar:
+
+Cargo da Staff
+
+Canal de Avaliação
+
+Cargos de Tier (Ruby, Platina, Diamante)
+
+Categorias de Tier
+
+Cor das embeds
+
+Thumbnail
+
+Footer personalizado
+
+
+
+---
+
+🎥 Registro de Streamer
+
+Comando:
+
+/registrar_streamer
+
+O bot irá:
+
+1. Abrir modal
+
+
+2. Enviar registro para canal de avaliação
+
+
+3. Staff aprova ou reprova
+
+
+4. Se aprovado:
+
+Define tier
+
+Aplica cargo
+
+Cria canal privado
+
+Registra no banco
+
+
+
+
+
+---
+
+⏱ Sistema de Live
+
+Iniciar Live
+
+/iniciar_live
+
+Encerrar Live
+
+/encerrar_live
+
+O bot:
+
+Calcula automaticamente os minutos
+
+Soma no banco
+
+Atualiza total acumulado
+
+Verifica upgrade automático
+
+
+
+---
+
+🏆 Upgrade Automático
+
+Exemplo padrão:
+
+5 horas → Ruby
+
+20 horas → Platina
+
+50 horas → Diamante
+
+
+Pode ser ajustado no código.
+
+
+---
+
+📊 Estrutura do Banco
+
+Quick.db armazena:
+
+guilds.{guildId}.license
+guilds.{guildId}.config
+guilds.{guildId}.streamers
+licenses.{key}
+
+Apenas a licença é removida ao expirar.
+
+
+---
+
+🛡 Proteções
+
+Não permite live duplicada
+
+Não permite encerrar sem iniciar
+
+Não permite usar licença repetida
+
+Não permite múltiplos canais para o mesmo streamer
+
+Bloqueia uso sem licença válida
+
+
+
+---
+
+📁 Estrutura do Projeto
+
+📂 streamer-system-bot
+ ├── index.js
+ ├── package.json
+ ├── .env
+ ├── README.md
+ └── node_modules
+
+
+---
+
+🚀 Deploy
+
+Pode ser hospedado em:
+
+VPS
+
+Railway
+
+Pterodactyl
+
+Heroku
+
+Qualquer ambiente Node.js 18+
+
+
+
+---
+
+👑 Comercial
+
+Sistema ideal para:
+
+Cidades RP
+
+Comunidades Discord
+
+Servidores com programa de streamers
+
+Monetização via licença
+
+
+
+---
+
+Desenvolvido para uso profissional.

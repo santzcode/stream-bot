@@ -1,0 +1,19 @@
+{
+  "name": "bot-streamer-oficial",
+  "version": "1.0.0",
+  "description": "Bot de registro de streamer oficial com sistema de aprovação por tier",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "SeuNome",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
